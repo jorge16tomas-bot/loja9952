@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Imagem indisponível">
+  <rect width="800" height="450" fill="#eef2f7"/>
+  <path d="M188 284h424l-42-83c-9-18-28-29-48-29H278c-20 0-39 11-48 29l-42 83Z" fill="#c8d3e1"/>
+  <path d="M245 284h310v45H245z" fill="#8ea0b8"/>
+  <circle cx="293" cy="330" r="34" fill="#5f718a"/>
+  <circle cx="507" cy="330" r="34" fill="#5f718a"/>
+  <rect x="300" y="195" width="200" height="58" rx="8" fill="#eef2f7"/>
+  <text x="400" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" fill="#5f718a">AutoShop</text>
+  <text x="400" y="384" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#5f718a">Imagem indisponível</text>
+</svg>

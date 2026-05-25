@@ -1,5 +1,7 @@
 {
     "name": "turma/loja9952",
+    "description": "Projeto UFCD 9952 para catálogo de veículos.",
+    "license": "proprietary",
     "authors": [
         {
             "name": "Artur Tomas",
