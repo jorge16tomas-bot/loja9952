@@ -28,6 +28,11 @@ class VeiculoController {
     }
 
     public function detalhe(int $id): void {
+        if ($id <= 0) {
+            header('Location: ' . \app_url('/'));
+            exit;
+        }
+
         $veiculo = $this->model->getById($id);
 
         if ($veiculo === false) {

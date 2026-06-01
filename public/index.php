@@ -1,24 +1,78 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Controller\CarrinhoController;
 use App\Controller\VeiculoController;
 
-$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-$basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+function csrf_token(): string {
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
 
-if ($basePath !== '' && $basePath !== '/' && str_starts_with($path, $basePath)) {
-    $path = substr($path, strlen($basePath)) ?: '/';
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+
+    return $_SESSION['csrf_token'];
 }
 
-$controller = new VeiculoController();
+function csrf_validar(): void {
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
+
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (!is_string($token) || !hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
+        http_response_code(403);
+        exit('Pedido inválido.');
+    }
+}
+
+function app_url(string $path = '/'): string {
+    $base = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+    $base = ($base === '/' || $base === '.') ? '' : rtrim($base, '/');
+    $path = '/' . ltrim($path, '/');
+
+    return $base . $path;
+}
+
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$base = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+$base = ($base === '/' || $base === '.') ? '' : rtrim($base, '/');
+
+if ($base !== '' && strpos($path, $base) === 0) {
+    $path = substr($path, strlen($base)) ?: '/';
+}
+
+if (strpos($path, '/index.php') === 0) {
+    $path = substr($path, strlen('/index.php')) ?: '/';
+}
+
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($path === '/' || $path === '/catalogo') {
-    $controller->catalogo();
+    (new VeiculoController())->catalogo();
     return;
 }
 
 if (preg_match('#^/veiculo/detalhe/(\d+)$#', $path, $matches)) {
-    $controller->detalhe((int) $matches[1]);
+    (new VeiculoController())->detalhe((int) $matches[1]);
+    return;
+}
+
+if ($path === '/carrinho' && $method === 'GET') {
+    (new CarrinhoController())->ver();
+    return;
+}
+
+if ($path === '/carrinho/adicionar' && $method === 'POST') {
+    (new CarrinhoController())->adicionar();
+    return;
+}
+
+if ($path === '/carrinho/remover' && $method === 'POST') {
+    (new CarrinhoController())->remover();
     return;
 }
 
