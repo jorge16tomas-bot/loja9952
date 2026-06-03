@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Controller\AuthController;
 use App\Controller\CarrinhoController;
 use App\Controller\VeiculoController;
 
@@ -53,6 +54,31 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($path === '/' || $path === '/catalogo') {
     (new VeiculoController())->catalogo();
+    return;
+}
+
+if ($path === '/login' && $method === 'GET') {
+    (new AuthController())->loginForm();
+    return;
+}
+
+if ($path === '/login' && $method === 'POST') {
+    (new AuthController())->login();
+    return;
+}
+
+if ($path === '/registar' && $method === 'GET') {
+    (new AuthController())->registarForm();
+    return;
+}
+
+if ($path === '/registar' && $method === 'POST') {
+    (new AuthController())->registar();
+    return;
+}
+
+if ($path === '/logout') {
+    (new AuthController())->logout();
     return;
 }
 
